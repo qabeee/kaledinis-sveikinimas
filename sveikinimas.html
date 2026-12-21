@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<title>Linksmų Kalėdų, Matai!</title>
+<meta name="claude:search" content="Animuotas kalėdinis sveikinimas laiško forma lietuvių kalba draugui Matui. 3D vokas, vartomi popieriaus lapai, konfeti, fejerverkai ir bučiniai. Tamsiai žalias fonas, spalvingi akcentai.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap">
+<style>
+:root{--bg:#0e1b33;--paper:#f7f1e3;--ink:#1d2a24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 0,#21407a,var(--bg) 62%);color:#f3f1ea;font-family:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#fx2{z-index:3}
+main{position:relative;z-index:2;height:100%;display:flex;padding:22px 18px;overflow-y:auto;perspective:1100px}
+.scene{display:none;flex-direction:column;align-items:center;width:100%;max-width:440px;margin:auto}
+.scene.on{display:flex}
+.tilt{width:100%;display:flex;flex-direction:column;align-items:center;transition:transform .2s;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+h1{font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0 0 14px;font-size:clamp(34px,9vw,50px);color:var(--acc,#f3f1ea);text-align:center}
+p{font-size:clamp(17px,4.6vw,20px);line-height:1.5;margin:0 0 28px;color:#a9bdb2;max-width:34ch;text-align:center}
+.paper{position:relative;width:100%;padding:36px 24px 28px;color:var(--ink);text-align:center;border-radius:4px;background:linear-gradient(135deg,#fcf7ec,#f0e6cf);box-shadow:0 1px 0 #fff9 inset,0 2px 3px #0005,0 24px 44px -10px #000b;transform-origin:left center;animation:pg .9s cubic-bezier(.2,.8,.2,1) both}
+.paper::before{content:"";position:absolute;top:-13px;left:50%;width:100px;height:26px;margin-left:-50px;background:color-mix(in srgb,var(--acc) 80%,transparent);transform:rotate(-3deg);box-shadow:0 1px 2px #0003}
+@keyframes pg{from{opacity:0;transform:rotateY(-85deg) translateX(50px)}to{opacity:1;transform:none}}
+.paper h1{color:var(--ink);font-size:clamp(28px,7.6vw,38px)}
+.hl{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--acc) 75%,transparent) 60% 90%,transparent 90%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.paper p{font-weight:500;font-size:clamp(17px,4.7vw,19px);line-height:1.5;color:#2b3a33;margin:0 0 12px;max-width:none}
+.paper p.lead{font-size:clamp(19px,5.2vw,21px);font-weight:600}
+.w,.l{display:inline-block}
+.on .w{animation:wd .7s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i)*var(--st,50ms) + var(--base,.6s))}
+@keyframes wd{from{opacity:0;transform:translateY(.8em) rotateX(-70deg);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+.on .l{animation:lt .9s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*75ms + .2s)}
+@keyframes lt{from{opacity:0;transform:rotateX(-100deg) translateY(40px) scale(.4)}to{opacity:1;transform:none}}
+button{font:inherit;font-weight:700;font-size:17px;color:#0e1b33;background:var(--acc,#ffd23f);border:0;border-radius:999px;padding:13px 30px;cursor:pointer;margin-top:8px;box-shadow:0 5px 0 #0003,0 10px 18px -6px #0007;transition:transform .1s,box-shadow .1s}
+button:active{transform:translateY(3px);box-shadow:0 2px 0 #0003}
+button:focus-visible{outline:3px solid #ff6fb5;outline-offset:3px}
+.ghost{background:none;color:#6b7a72;box-shadow:none;font-weight:500}
+.art{height:130px;width:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;margin-bottom:16px}
+svg{overflow:visible}
+#deco{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#deco path{fill:none;stroke:var(--acc,#ffd23f);stroke-width:3;stroke-linecap:round;opacity:.5;vector-effect:non-scaling-stroke;stroke-dasharray:3000;stroke-dashoffset:3000}
+#deco.d path{animation:dr 1.8s .5s ease-out forwards}
+#deco.d path:nth-child(2){animation-delay:.75s}#deco.d path:nth-child(3){animation-delay:1s}
+@keyframes dr{to{stroke-dashoffset:0}}
+#sw{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden}
+#sw i{position:absolute;left:-30%;width:160%;height:44%;border-radius:50%;transform:translateX(-120%) rotate(-12deg)}
+#sw i:nth-child(1){top:-8%;background:#ff6fb5}#sw i:nth-child(2){top:27%;background:#ffd23f}#sw i:nth-child(3){top:62%;background:#4cc9f0}
+#sw.run i{animation:sw 1s cubic-bezier(.75,0,.25,1) both}
+#sw.run i:nth-child(2){animation-delay:.07s}#sw.run i:nth-child(3){animation-delay:.14s}
+@keyframes sw{from{transform:translateX(-120%) rotate(-12deg)}to{transform:translateX(120%) rotate(-12deg)}}
+.env{position:relative;width:250px;height:165px;margin:34px 0 34px;animation:fy 3s ease-in-out infinite;transform-style:preserve-3d;perspective:700px}
+.o .env{animation:none}
+.env>*{position:absolute}
+@keyframes fy{50%{transform:translateY(-8px) rotateX(6deg)}}
+.e-back{inset:0;background:#b9a273;border-radius:6px;box-shadow:0 26px 30px -14px #000a}
+.e-let{left:14px;right:14px;top:8px;height:150px;background:#fbf6ea;border-radius:3px;padding:18px;font-size:19px;line-height:1.25;font-weight:800;color:#1d2a24;box-shadow:0 1px 4px #0004;z-index:2}
+.e-front{inset:0;z-index:3;background:linear-gradient(160deg,#ecdcb0,#cdb684);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:6px}
+.e-flap{left:0;right:0;top:0;height:96px;z-index:4;transform-origin:top;background:linear-gradient(#f2e4bc,#dbc592);clip-path:polygon(0 0,100% 0,50% 100%)}
+.e-seal{left:50%;top:70px;width:36px;height:36px;margin-left:-18px;border-radius:50%;z-index:5;background:radial-gradient(circle at 35% 30%,#ff8878,#b8352b);box-shadow:0 3px 6px #0006;display:flex;align-items:center;justify-content:center;font-size:18px;transition:opacity .3s}
+.o .e-flap{animation:ef .9s .1s forwards,eo .5s 2.1s forwards}
+@keyframes ef{0%{transform:rotateX(0);z-index:4}49%{z-index:4}50%{z-index:1}100%{transform:rotateX(180deg);z-index:1}}
+.o .e-let{animation:lp 1.5s .9s cubic-bezier(.3,.9,.4,1) forwards}
+@keyframes lp{0%{transform:none;z-index:2}50%{transform:translateY(-125px);z-index:2}51%{z-index:6}100%{transform:translateY(-50px) scale(1.4) rotate(-3deg);z-index:6;box-shadow:0 22px 40px -8px #000a}}
+.o .e-back,.o .e-front{animation:eo .5s 2.1s forwards}
+@keyframes eo{to{opacity:0}}
+.o .e-seal{opacity:0}
+.ball{animation:rb 3s .5s both}
+.shadow{position:absolute;bottom:-6px;left:50%;width:70px;height:8px;margin-left:-35px;border-radius:50%;background:#0007;animation:sh2 3s .5s both}
+@keyframes rb{
+0%{transform:translate(-50px,-110px) rotate(0);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+25%{transform:translate(-22px,0) rotate(130deg);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+40%{transform:translate(-8px,-62px) rotate(220deg);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+53%{transform:translate(4px,0) rotate(300deg);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+63%{transform:translate(10px,-26px) rotate(350deg);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+72%{transform:translate(15px,0) rotate(390deg);animation-timing-function:cubic-bezier(0,.5,.5,1)}
+79%{transform:translate(18px,-9px) rotate(415deg);animation-timing-function:cubic-bezier(.5,0,1,.5)}
+85%{transform:translate(20px,0) rotate(430deg)}
+92%{transform:translate(21px,-3px) rotate(436deg)}
+96%,100%{transform:translate(22px,0) rotate(440deg)}}
+@keyframes sh2{0%{transform:translateX(-50px) scale(.3);opacity:.2}25%{transform:translateX(-22px) scale(1);opacity:.7}40%{transform:translateX(-8px) scale(.55)}53%{transform:translateX(4px) scale(1)}63%{transform:translateX(10px) scale(.78)}72%{transform:translateX(15px) scale(1)}79%{transform:translateX(18px) scale(.9)}85%{transform:translateX(20px) scale(1)}92%{transform:translateX(21px) scale(.97)}100%{transform:translateX(22px) scale(1);opacity:.7}}
+.dumb{animation:drop 1s cubic-bezier(.55,0,1,.6) both;filter:drop-shadow(0 8px 6px #0005)}
+@keyframes drop{0%{transform:translateY(-70vh) rotate(-25deg)}70%{transform:translateY(0) rotate(0)}78%{transform:translateY(-26px)}86%{transform:translateY(0)}92%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.thud{animation:shake .35s .72s}
+@keyframes shake{0%,100%{transform:translate(0)}25%{transform:translate(-6px,5px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,3px)}}
+.sword{animation:sw2 1.1s cubic-bezier(.3,1.2,.5,1) both;filter:drop-shadow(0 6px 5px #0004)}
+@keyframes sw2{from{transform:translateY(-60vh) rotate(200deg)}to{transform:none}}
+.gift{background:none;padding:0;margin:4px 0 0;box-shadow:none;animation:wig 1.6s ease-in-out infinite}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}90%{transform:rotate(-5deg)}}
+.rev{opacity:0;max-height:0;overflow:hidden}
+.rev.go{opacity:1;max-height:220px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.hw{position:absolute;inset:0;display:flex;align-items:flex-start;padding-top:62px;justify-content:center;pointer-events:none;z-index:2}
+.km{position:relative;display:inline-block;font-size:96px;line-height:1;opacity:0;animation:km 2.4s .3s ease-in-out forwards}
+.km::before,.km::after{content:"💗";position:absolute;font-size:30px;opacity:0;animation:kh 1.3s 1.1s ease-out forwards}
+.km::before{left:-20px;top:4px}
+.km::after{right:-20px;top:18px;font-size:24px;animation-delay:1.35s}
+@keyframes kh{0%{opacity:0;transform:translateY(10px) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translateY(-60px) scale(1.1) rotate(-12deg)}}
+@keyframes km{0%{opacity:0;transform:translateY(40px) scale(.3);filter:drop-shadow(0 6px 14px #e5483b88) blur(0)}14%{opacity:1;transform:translateY(0) scale(1.2)}22%{transform:scale(.92)}30%{transform:scale(1.15)}38%{transform:scale(.97)}46%{opacity:1;transform:scale(1.05);filter:drop-shadow(0 6px 14px #e5483b88) blur(0);animation-timing-function:ease-in}100%{opacity:0;transform:translateY(-14px) scale(3);filter:drop-shadow(0 6px 14px #e5483b88) blur(8px)}}
+.heart .hp{stroke:#ffc2de;stroke-width:3;stroke-linejoin:round;stroke-dasharray:320;stroke-dashoffset:320;fill:url(#gH);fill-opacity:0;animation:dr2 .9s .3s ease-out forwards}
+.heart .hs{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:0;animation:hsi .3s 1s forwards}
+@keyframes hsi{to{opacity:.8}}
+.heart .tw{transform-box:fill-box;transform-origin:center;opacity:0;animation:tw .8s 1s ease-out both}
+@keyframes tw{0%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:0;transform:scale(.4) rotate(90deg)}}
+@keyframes dr2{to{stroke-dashoffset:0;fill-opacity:1}}
+@keyframes hb{0%,100%{transform:scale(1)}30%{transform:scale(1.3)}}
+@keyframes hfo{to{opacity:0;transform:scale(1.5)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.late{animation:fi .6s calc(var(--base) + 2.8s) both}
+.sn{padding-bottom:100px;margin-bottom:46px}
+.sticky{position:absolute;right:-12px;bottom:-30px;width:170px;padding:18px 12px 20px;background:linear-gradient(160deg,#ffe97a,#ffd23f);color:#3a2f00;font-weight:800;font-size:24px;text-align:center;transform:rotate(8deg);box-shadow:0 10px 18px -6px #0008,0 1px 0 #fff7 inset;opacity:0;z-index:2}
+.sticky.go{animation:stick .75s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes stick{0%{opacity:0;transform:translate(130px,-170px) rotate(-30deg) scale(2.3);box-shadow:0 60px 40px -10px #0006}50%{opacity:1}100%{opacity:1;transform:rotate(8deg) scale(1)}}
+.shh{display:block;font-size:30px;line-height:1.2;transform:rotate(-14deg)}
+.fin1{animation:pop .8s cubic-bezier(.2,1.4,.4,1) both}
+.fin1 .big{font-size:clamp(44px,13vw,72px)}
+.fin1.out{animation:fo .6s forwards}.fin1.gone{display:none}
+@keyframes fo{to{opacity:0;transform:scale(1.2)}}
+.fin2{display:none;width:100%}.fin2.in{display:block}
+.kiss{position:fixed;bottom:-50px;z-index:5;pointer-events:none;animation:flt linear forwards}
+@keyframes flt{to{transform:translateY(-115vh) rotate(25deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gB" x2="0" y2="1"><stop offset="0" stop-color="#8be4ff"/><stop offset="1" stop-color="#2a9cc4"/></linearGradient>
+<linearGradient id="gP" x2="0" y2="1"><stop offset="0" stop-color="#ff9fcf"/><stop offset="1" stop-color="#d9468c"/></linearGradient>
+<linearGradient id="gS" x2="0" y2="1"><stop offset="0" stop-color="#f0f5f1"/><stop offset=".5" stop-color="#9db0a6"/><stop offset="1" stop-color="#6c8277"/></linearGradient>
+<linearGradient id="gY" x2="0" y2="1"><stop offset="0" stop-color="#ffe68a"/><stop offset="1" stop-color="#e0a800"/></linearGradient>
+<linearGradient id="gBl"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9c8c0"/><stop offset="1" stop-color="#f6faf7"/></linearGradient>
+<radialGradient id="gBall" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#e9e4d6"/><stop offset="1" stop-color="#9d9784"/></radialGradient>
+</defs></svg>
+<svg id="deco" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 690C120 540 210 780 430 500"/><path d="M-20 110C150 230 230 10 430 170"/><path d="M430 420C300 380 240 470 -20 360"/></svg>
+<div id="sw" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fx2" aria-hidden="true"></canvas>
+<main id="app">
+
+<section class="scene on" style="--acc:#ffd23f"><div class="tilt">
+  <div class="env" id="env"><div class="e-back"></div><div class="e-let">Tau, mano mėgstamiausiam tinginiui. Tik neverk 🥹</div><div class="e-front"></div><div class="e-flap"></div><div class="e-seal">💋</div></div>
+  <h1>Matai!</h1>
+  <p>Nuo manęs, pačios nuostabiausios, geriausios, protingiausios, gražiausios Gabijos.</p>
+  <button data-next>Atidaryti</button>
+</div></section>
+
+<section class="scene" style="--acc:#ff6fb5"><div class="tilt"><div class="paper">
+  <div class="art" style="height:90px"><svg class="dumb" width="150" height="55" viewBox="0 0 190 70" aria-hidden="true"><rect x="10" y="12" width="18" height="46" rx="4" fill="url(#gB)"/><rect x="30" y="2" width="22" height="66" rx="5" fill="url(#gB)"/><rect x="52" y="30" width="86" height="10" fill="url(#gS)"/><rect x="138" y="2" width="22" height="66" rx="5" fill="url(#gP)"/><rect x="162" y="12" width="18" height="46" rx="4" fill="url(#gP)"/></svg></div>
+  <p class="lead">Šiemet nusprendžiau neapsiriboti paprastu „Linksmų Kalėdų“, todėl sugalvojau paruošti šį tą įdomesnio. Tikiuosi, įvertinsi mano pastangas, nes ne kasdien gauni tokį išskirtinį sveikinimą iš tokios išskirtinės Gabijos.</p>
+  <button data-next>Toliau</button>
+</div></div></section>
+
+<section class="scene" style="--acc:#4cc9f0"><div class="tilt"><div class="paper">
+  <div class="art"><div class="shadow"></div><svg class="ball" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="34" fill="url(#gBall)"/><path d="M38 24l13 9.5-5 15H30l-5-15z" fill="#1d2a24"/><path d="M38 24V8M51 33.5l16-5M46 48.5l9 14M30 48.5l-9 14M25 33.5l-16-5" stroke="#1d2a24" stroke-width="3" fill="none"/></svg></div>
+  <h1><span class="hl">Ačiū už visas tavo nesąmones</span></h1>
+  <p>Ir už tuos pasityčiojimus, kuriuos turiu išklausyti daugiau nei tris kartus iš eilės, o paskui dar mėnesį kartoji.</p>
+  <p>Esi už mane jaunesnis, tad galėtum šiek tiek dažniau ir paklausyti, o dėl proto – tikiuosi, kad su laiku ir čia dar patobulėsi. Nieko tokio, palauksiu. 😌</p>
+  <button data-next>Toliau</button>
+</div></div></section>
+
+<section class="scene" style="--acc:#ff6fb5"><div class="tilt"><div class="paper sn">
+  <div class="art" style="height:110px"><svg class="sword" width="44" height="96" viewBox="0 0 70 150" aria-hidden="true"><path d="M35 0l9 18v68H26V18z" fill="url(#gBl)"/><path d="M35 0v86" stroke="#9db0a6" stroke-width="2"/><rect x="8" y="86" width="54" height="9" rx="4" fill="url(#gY)"/><rect x="30" y="95" width="10" height="34" rx="3" fill="url(#gP)"/><circle cx="35" cy="136" r="9" fill="url(#gY)"/></svg></div>
+  <h1><span class="hl">Taip, tavo tatuiruotė tokia tuff, even the biggest sword can fit.</span></h1>
+  <button id="gift" class="gift" data-gift aria-label="Atidaryti dovanėlę"><svg width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><rect x="10" y="32" width="64" height="44" rx="4" fill="url(#gP)"/><rect x="6" y="22" width="72" height="14" rx="4" fill="url(#gY)"/><rect x="37" y="22" width="10" height="54" fill="url(#gB)"/><path d="M42 22c-14-18-28-8-18 0zM42 22c14-18 28-8 18 0z" fill="none" stroke="#2a9cc4" stroke-width="4"/></svg></button>
+  <div id="rev" class="rev"><p class="lead">Gal kažkada ir būsi juokingesnis už mane.</p></div>
+  <div id="sticky" class="sticky">Neįmanoma<span class="shh">🤫</span></div>
+  <button id="n4" data-next style="visibility:hidden">Toliau</button>
+</div></div></section>
+
+<section class="scene" style="--acc:#ffd23f;--base:2s"><div class="tilt"><div class="paper">
+  <div class="hw"><span class="km">💋</span></div>
+  <h1><span class="hl" data-t>O dabar rimtai.</span></h1>
+  <p data-t>Man tikrai smagu su tavimi leisti laiką. Laimėti prieš tave biliardą, minusą ar bet ką kitą, pasijuokti, o kartais net nieko neveikti kartu – kažkaip smagiau.</p>
+  <p data-t>Dažnai mėgsti pasityčioti ir paerzinti (nors retai tau tai pavyksta). Bet su savo mėlynomis akutėmis ir tais keliais centimetrais ūgio, kuriais taip didžiuojiesi, esi vienas juokingiausių žmonių, kuriuos pažįstu, su kuriuo niekada nebūna nuobodu.</p>
+  <p data-t>Noriu, kad žinotum, jog nuoširdžiai didžiuojuosi kiekviena tavo pergale – ar tai būtų moksluose, sporte, ar bet kurioje kitoje srityje. Visada džiaugiuosi, kai tau sekasi, ir tikiuosi, kad dar pasieksi daug dalykų, kuriais galėsi didžiuotis pats.</p>
+  <p data-t>Ačiū, kad palaikai mane, stumi į priekį, motyvuoji ne tik projektuose, bet ir gyvenime. Gera žinoti, kad turiu žmogų, kuris ne tik pasijuoks iš mano nesąmonių, bet ir paskatins jas įgyvendinti. Ir žinok, kad labai vertinu, kai visada mane padrąsini, išklausai ir parodai, jog tiki manimi, net kai pati kartais pradedu savimi abejoti.</p>
+  <p data-t>Ir atsiprašau, jeigu kartais sugebu tave šiek tiek per daug suerzinti (nors dažniausiai tai būna specialiai) ir galbūt ne visada moku parodyti, kaip labai visa tai vertinu.</p>
+  <button data-next class="late">Toliau</button>
+</div></div></section>
+
+<section class="scene" style="--acc:#4cc9f0">
+  <div id="fin1" class="fin1"><h1 class="big">Su Šventėmis!</h1></div>
+  <div id="fin2" class="fin2"><div class="tilt"><div class="paper">
+    <p>Tikiuosi, kad kitais metais mūsų laukia dar daugiau juoko, nesąmonių, spontaniškų nuotykių ir, žinoma, mano pergalių prieš tave.</p>
+    <p>Linkiu tau drąsos siekti savo tikslų, neprarasti motyvacijos ir, svarbiausia, šiek tiek mažiau tinginiauti. Nes potencialo tikrai turi, tik kartais reikėtų jį iš tos lovos iškrapštyti.</p>
+    <h1><span class="hl">Ačiū, kad esi.</span></h1>
+    <button data-kiss aria-label="Oro bučinys" style="font-size:30px;padding:10px 26px">💋</button><br>
+    <button data-restart class="ghost">Žiūrėti iš pradžių</button>
+  </div></div></div>
+</section>
+
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)},app=$('app'),scenes=[].slice.call(document.querySelectorAll('.scene')),
+      i=0,tm=[],opening=false,busy=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function later(f,ms){tm.push(setTimeout(f,ms))}
+  scenes.forEach(function(sc){
+    var els=sc.querySelectorAll('[data-t],[data-c]'),n=0,tot=0;
+    els.forEach(function(e){e.dataset.src=e.textContent.trim();tot+=e.hasAttribute('data-c')?1:e.dataset.src.split(/\s+/).length});
+    sc.style.setProperty('--st',Math.min(60,2400/Math.max(tot,1))+'ms');
+    els.forEach(function(e){
+      var c=e.hasAttribute('data-c'),parts=c?e.dataset.src.split(''):e.dataset.src.split(/\s+/);e.textContent='';e.setAttribute('aria-label',e.dataset.src);
+      parts.forEach(function(w,k){
+        if(c&&w===' '){e.appendChild(document.createTextNode(' '));return}
+        var s=document.createElement('span');s.className=c?'l':'w';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',n++);s.textContent=w;e.appendChild(s);
+        if(!c&&k<parts.length-1)e.appendChild(document.createTextNode(' '));
+      });
+    });
+  });
+  function kiss(n){
+    for(var k=0;k<n;k++){later(function(){
+      var s=document.createElement('span');s.className='kiss';
+      s.textContent=['😘','💋','💖','😘'][Math.floor(Math.random()*4)];
+      s.style.left=(8+Math.random()*80)+'%';s.style.fontSize=(26+Math.random()*26)+'px';
+      s.style.animationDuration=(2.6+Math.random()*1.6)+'s';
+      document.body.appendChild(s);setTimeout(function(){s.remove()},4500);
+    },k*220)}
+  }
+  function reset(){
+    tm.forEach(clearTimeout);tm=[];opening=false;scenes[0].classList.remove('o');
+    $('rev').classList.remove('go');$('sticky').classList.remove('go');
+    $('gift').style.display='';$('n4').style.visibility='hidden';
+    $('fin1').className='fin1';$('fin2').className='fin2';
+  }
+  function show(n){
+    reset();i=n;
+    scenes.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    app.scrollTop=0;app.classList.remove('thud');
+    var d=$('deco');d.style.setProperty('--acc',scenes[n].style.getPropertyValue('--acc'));d.classList.remove('d');void d.offsetWidth;d.classList.add('d');
+    if(n===1){void app.offsetWidth;app.classList.add('thud');burst()}
+    if(n===5){
+      burst();fw(4);
+      later(function(){$('fin1').className='fin1 out'},3000);
+      later(function(){$('fin1').className='fin1 gone';$('fin2').className='fin2 in';kiss(5);fw(3)},3600);
+      later(function(){fw(3)},7000);
+    }
+  }
+  function go(n){
+    if(busy)return;busy=true;
+    var sw=$('sw');sw.classList.remove('run');void sw.offsetWidth;sw.classList.add('run');
+    later(function(){show(n)},520);setTimeout(function(){busy=false},1100);
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('button');if(!t)return;
+    if(t.hasAttribute('data-kiss')){kiss(6);return}
+    if(busy)return;
+    if(t.hasAttribute('data-restart')){go(0);return}
+    if(t.hasAttribute('data-gift')){
+      t.style.display='none';$('rev').classList.add('go');
+      later(function(){$('sticky').classList.add('go');later(burst,500)},1400);
+      later(function(){$('n4').style.visibility='visible'},2800);
+      return;
+    }
+    if(i===0){
+      if(opening)return;opening=true;scenes[0].classList.add('o');
+      later(burst,1500);later(function(){go(1)},5600);return;
+    }
+    if(i<scenes.length-1)go(i+1);
+  });
+  addEventListener('pointermove',function(e){
+    app.style.setProperty('--rx',(-(e.clientY/innerHeight-.5)*8)+'deg');
+    app.style.setProperty('--ry',((e.clientX/innerWidth-.5)*10)+'deg');
+  });
+  var c=$('fx'),x=c.getContext('2d'),c2=$('fx2'),x2=c2.getContext('2d'),f=[],cf=[],rk=[],fp=[],W,H,dpr=Math.min(window.devicePixelRatio||1,2),running=false,
+      cols=['#ff6fb5','#ffd23f','#4cc9f0','#e5483b','#f3f1ea','#7bd88f'];
+  function size(){W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;c2.width=W;c2.height=H}
+  size();addEventListener('resize',size);
+  for(var k=0;k<60;k++)f.push({x:Math.random(),y:Math.random(),r:1+Math.random()*2.4,v:.0006+Math.random()*.0014,d:Math.random()*6});
+  function kick(){if(!running){running=true;requestAnimationFrame(tick)}}
+  function burst(){
+    if(calm)return;
+    for(var k=0;k<130;k++){var side=k%2?1:-1;cf.push({x:side>0?1:0,y:.9,vx:-side*(.004+Math.random()*.012),vy:-(.012+Math.random()*.02),w:5+Math.random()*6,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[k%6],life:1})}
+    kick();
+  }
+  function fw(n){
+    if(calm)return;
+    for(var k=0;k<n;k++)later(function(){
+      rk.push({x:W*(.15+Math.random()*.7),y:H,vy:-H*(.011+Math.random()*.004),ty:H*(.15+Math.random()*.25),c:cols[Math.floor(Math.random()*6)]});kick();
+    },k*650);
+  }
+  function explode(r){
+    var c2=cols[(cols.indexOf(r.c)+2)%6];
+    for(var k=0;k<70;k++){var a=k/70*6.283,sp=(k%2?2.2:4.2)*dpr*(.8+Math.random()*.4);
+      fp.push({x:r.x,y:r.y,px:r.x,py:r.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,l:1,c:k%3?r.c:c2})}
+  }
+  function tick(t){
+    x.clearRect(0,0,W,H);x2.clearRect(0,0,W,H);x.fillStyle='rgba(243,241,234,.75)';
+    f.forEach(function(p){
+      if(!calm){p.y+=p.v;if(p.y>1.02){p.y=-.02;p.x=Math.random()}}
+      x.beginPath();x.arc((p.x+Math.sin(t/1800+p.d)*.015)*W,p.y*H,p.r*dpr,0,6.283);x.fill();
+    });
+    cf=cf.filter(function(q){return q.life>0&&q.y<1.1});
+    cf.forEach(function(q){q.vy+=.0005;q.x+=q.vx;q.y+=q.vy;q.vx*=.995;q.r+=q.vr;q.life-=.004;x2.save();x2.translate(q.x*W,q.y*H);x2.rotate(q.r);x2.fillStyle=q.c;x2.globalAlpha=Math.max(q.life,0);x2.fillRect(-q.w*dpr/2,-q.h*dpr/2,q.w*dpr,q.h*dpr);x2.restore()});
+    x.lineCap='round';
+    rk=rk.filter(function(r){
+      r.y+=r.vy;x.globalAlpha=1;x.strokeStyle=r.c;x.lineWidth=3*dpr;x.beginPath();x.moveTo(r.x,r.y);x.lineTo(r.x,r.y+Math.abs(r.vy)*5);x.stroke();
+      if(r.y<=r.ty){explode(r);return false}return true;
+    });
+    fp=fp.filter(function(p){return p.l>0});
+    fp.forEach(function(p){
+      p.px=p.x;p.py=p.y;p.vx*=.985;p.vy=p.vy*.985+.045*dpr;p.x+=p.vx;p.y+=p.vy;p.l-=.012;
+      x.globalAlpha=Math.max(p.l,0);x.strokeStyle=p.c;x.lineWidth=2.2*dpr;x.beginPath();x.moveTo(p.px,p.py);x.lineTo(p.x,p.y);x.stroke();
+    });
+    x.globalAlpha=1;
+    if(!calm||cf.length||rk.length||fp.length)requestAnimationFrame(tick);else running=false;
+  }
+  var d0=$('deco');d0.style.setProperty('--acc','#ffd23f');d0.classList.add('d');
+  kick();
+})();
+</script>
+</body>
+</html>
